@@ -387,6 +387,15 @@ export class BankingService {
     };
   }
 
+  async getRawTransactions(accountId: string) {
+    const account = await this.prisma.bankAccount.findUnique({
+      where: { id: accountId },
+    });
+    if (!account) throw new NotFoundException('Bank account not found.');
+
+    return this.provider.getRawTransactions(account.providerAccountId);
+  }
+
   async listTransactions(input: {
     accountId?: string;
     from?: string;

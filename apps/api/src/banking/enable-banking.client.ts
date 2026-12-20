@@ -129,6 +129,12 @@ export class EnableBankingClient {
     );
   }
 
+  getRawTransactions(accountId: string): Promise<unknown> {
+    return this.request(
+      `/accounts/${encodeURIComponent(accountId)}/transactions`,
+    );
+  }
+
   async getTransactions(
     accountId: string,
     options: { dateFrom?: string; strategy: 'default' | 'longest' },

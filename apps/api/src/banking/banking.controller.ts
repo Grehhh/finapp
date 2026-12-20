@@ -85,6 +85,12 @@ export class BankingController {
     return this.bankingService.listTransactions({ accountId, from, to, limit });
   }
 
+  @Get('accounts/:id/transactions/raw')
+  @Header('Cache-Control', 'no-store')
+  getRawTransactions(@Param('id') accountId: string) {
+    return this.bankingService.getRawTransactions(accountId);
+  }
+
   @Post('sync')
   syncAllAccounts() {
     return this.bankingService.syncAllAccounts();
